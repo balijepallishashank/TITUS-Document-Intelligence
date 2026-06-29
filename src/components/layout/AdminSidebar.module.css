@@ -1,0 +1,236 @@
+.sidebar {
+  width: 280px;
+  background-color: var(--bg-sidebar);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  transition: width 150ms ease;
+  z-index: 10;
+}
+
+.sidebar.collapsed {
+  width: 80px;
+}
+
+.header {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: 0 var(--space-24);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.logo {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-button);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background-color: var(--primary);
+  color: white;
+}
+
+.brandName {
+  font-family: var(--font-family);
+  font-weight: 700;
+  font-size: var(--text-h5);
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-16) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Hide scrollbar */
+.nav::-webkit-scrollbar {
+  display: none;
+}
+.nav {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  height: 48px;
+  padding: 0 var(--space-16);
+  margin: 0 var(--space-16);
+  color: var(--text-secondary);
+  font-size: var(--text-small);
+  font-weight: 500;
+  transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+  position: relative;
+  border-radius: var(--radius-button);
+}
+
+.navItem:hover {
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  transform: translateY(-0.5px);
+}
+
+:global([data-theme="dark"]) .navItem:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.navItem.active {
+  background-color: rgba(37, 99, 235, 0.08);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+:global([data-theme="dark"]) .navItem.active {
+  background-color: rgba(59, 130, 246, 0.15);
+}
+
+.navItem.active::before {
+  content: '';
+  position: absolute;
+  left: -16px;
+  top: 15%;
+  bottom: 15%;
+  width: 3px;
+  background-color: var(--primary);
+  border-radius: 0 4px 4px 0;
+}
+
+.navIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.navLabel {
+  white-space: nowrap;
+}
+
+.divider {
+  height: 1px;
+  background-color: var(--border);
+  margin: var(--space-8) var(--space-24);
+}
+
+.collapsed .navItem {
+  justify-content: center;
+  padding: 0;
+}
+
+.collapsed .navLabel,
+.collapsed .brandName,
+.collapsed .divider {
+  display: none;
+  pointer-events: none;
+}
+
+.collapsed .header {
+  justify-content: center;
+  padding: 0;
+}
+
+.footer {
+  padding: var(--space-16);
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  background-color: var(--bg-sidebar);
+}
+
+.adminProfile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-8);
+  border-radius: var(--radius-button);
+  overflow: hidden;
+}
+
+.adminAvatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #F3E8FF;
+  color: #9333EA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: var(--text-caption);
+  flex-shrink: 0;
+}
+
+.adminInfo {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.adminName {
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.adminRole {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.collapsed .adminProfile {
+  justify-content: center;
+  padding: 0;
+}
+
+.collapsed .adminInfo {
+  display: none;
+}
+
+.collapseBtn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  height: 40px;
+  padding: 0 var(--space-16);
+  color: var(--text-muted);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  border-radius: var(--radius-button);
+  transition: all 150ms ease;
+}
+
+.collapseBtn:hover {
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+}
+
+.collapsed .collapseBtn {
+  justify-content: center;
+  padding: 0;
+}
+
+.collapsed .collapseBtn span {
+  display: none;
+}

@@ -1,0 +1,44 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px var(--space-8);
+  font-family: var(--font-family);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  border-radius: var(--radius-badge);
+  white-space: nowrap;
+}
+
+/* Status variants based on PRD:
+Uploaded → Gray
+Processing → Blue
+Review Pending → Amber
+Completed → Green
+Failed → Red */
+
+.gray {
+  background-color: var(--bg-app); /* using app bg as a light gray */
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+.blue {
+  background-color: var(--bg-info);
+  color: var(--primary-active);
+}
+
+.amber {
+  background-color: var(--bg-warning);
+  color: var(--warning);
+}
+
+.green {
+  background-color: var(--bg-success);
+  color: var(--success);
+}
+
+.red {
+  background-color: var(--bg-danger);
+  color: var(--danger);
+}

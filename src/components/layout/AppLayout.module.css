@@ -1,0 +1,19 @@
+.layoutWrapper {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--bg-app);
+}
+
+.mainContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0; /* Important to prevent overflow in flex children */
+}
+
+.pageContent {
+  padding: var(--space-32);
+  flex: 1;
+  overflow-y: auto;
+}

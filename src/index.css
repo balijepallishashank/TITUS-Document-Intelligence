@@ -1,0 +1,191 @@
+:root {
+  /* Colors */
+  --primary: #2563EB;
+  --primary-hover: #1D4ED8;
+  --primary-active: #1E40AF;
+  
+  --secondary: #F8FAFC;
+  --bg-app: #F1F5F9;
+  --bg-card: #FFFFFF;
+  --bg-sidebar: #FFFFFF;
+  --bg-header: #FFFFFF;
+  
+  --border: #E5E7EB;
+  --divider: #E2E8F0;
+  
+  --text-primary: #111827;
+  --text-secondary: #6B7280;
+  --text-muted: #94A3B8;
+  --text-placeholder: #CBD5E1;
+  
+  --success: #16A34A;
+  --bg-success: #DCFCE7;
+  --warning: #F59E0B;
+  --bg-warning: #FEF3C7;
+  --danger: #DC2626;
+  --bg-danger: #FEE2E2;
+  --info: #0EA5E9;
+  --bg-info: #E0F2FE;
+  
+  --accent-purple: #7C3AED;
+  --accent-purple-dark: #6D28D9;
+  --bg-purple: #F5F3FF;
+
+  /* Typography */
+  --font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --text-display: 40px;
+  --text-h1: 32px;
+  --text-h2: 28px;
+  --text-h3: 24px;
+  --text-h4: 20px;
+  --text-h5: 18px;
+  --text-body: 16px;
+  --text-small: 14px;
+  --text-caption: 12px;
+
+  /* Spacing */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+
+  /* Radius */
+  --radius-input: 10px;
+  --radius-button: 12px;
+  --radius-card: 16px;
+  --radius-dialog: 20px;
+  --radius-image: 16px;
+  --radius-badge: 999px;
+
+  /* Shadows */
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.05);
+  --shadow-dialog: 0 12px 40px rgba(0, 0, 0, 0.12);
+  --shadow-dropdown: 0 8px 24px rgba(0, 0, 0, 0.10);
+  --shadow-tooltip: 0 2px 8px rgba(0, 0, 0, 0.15);
+
+  /* Selected & Interaction States */
+  --surface-selected: #EFF6FF;
+  --surface-selected-dark: #243049;
+  --primary-light: #EFF6FF;
+  --bg-card-hover: #F8FAFC;
+  --shadow-selected: 0 4px 16px rgba(37, 99, 235, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1 { font-size: var(--text-h1); }
+h2 { font-size: var(--text-h2); }
+h3 { font-size: var(--text-h3); }
+h4 { font-size: var(--text-h4); }
+h5 { font-size: var(--text-h5); }
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-primary);
+  font-weight: 600;
+  margin-bottom: var(--space-8);
+}
+
+p {
+  font-size: var(--text-body);
+  margin-bottom: var(--space-16);
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--primary-hover);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+input, textarea, select {
+  font-family: inherit;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideIn {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 300ms ease-out;
+}
+
+.animate-slide-in {
+  animation: slideIn 300ms ease-out;
+}
+
+/* Dark theme variables override */
+[data-theme="dark"] {
+  --primary: #3B82F6;
+  --primary-hover: #60A5FA;
+  --primary-active: #2563EB;
+  
+  --secondary: #1E293B;
+  --bg-app: #0F172A;
+  --bg-card: #1E293B;
+  --bg-sidebar: #1D2433;
+  --bg-header: #1E293B;
+  
+  --border: #334155;
+  --divider: #334155;
+  
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --text-placeholder: #475569;
+  
+  --success: #22C55E;
+  --bg-success: #064E3B;
+  --warning: #F59E0B;
+  --bg-warning: #78350F;
+  --danger: #EF4444;
+  --bg-danger: #7F1D1D;
+  --info: #0EA5E9;
+  --bg-info: #0C4A6E;
+
+  --accent-purple: #9333EA;
+  --accent-purple-dark: #7E22CE;
+  --bg-purple: #2E1065;
+
+  /* Selected & Interaction States (Dark Theme) */
+  --surface-selected: #243049;
+  --surface-selected-dark: #243049;
+  --primary-light: #243049;
+  --bg-card-hover: #263349;
+  --shadow-selected: 0 4px 16px rgba(59, 130, 246, 0.2);
+}
